@@ -36,7 +36,7 @@
   :focus-visible{outline:2px solid #5EEAD4;outline-offset:4px}
 
   /* header */
-  header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;z-index:20;background:linear-gradient(180deg, rgba(42,10,74,.95), rgba(42,10,74,.75))}
+  header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:6px 5vw;z-index:20;background:linear-gradient(180deg, rgba(42,10,74,.95), rgba(42,10,74,.75))}
   .logo{display:block;line-height:0}
   .logo svg{overflow:visible;display:block}
   .logo text{font-family:'Playfair Display','Times New Roman',serif}
@@ -147,7 +147,7 @@
     .overlay{transition:none}
   }
   @media (max-width:640px){
-    header{padding:10px 5vw}
+    header{padding:6px 5vw}
     .logo svg{width:64px;height:64px}
     .scroll{left:5vw;bottom:24px}
     .name{flex-direction:column;align-items:center;gap:.05em}
@@ -160,7 +160,7 @@
 
 <header>
   <a href="#top" class="logo" aria-label="Shahadat Ullah">
-    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
       <circle class="ring" cx="32" cy="32" r="29"/>
       <text class="s" x="9" y="45">S</text>
       <text class="u" x="27" y="49">U</text>
