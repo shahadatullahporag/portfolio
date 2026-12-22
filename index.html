@@ -155,6 +155,8 @@
     .word + .word{margin-left:0}
   }
 </style>
+<style>body{transition:background .4s ease,color .4s ease}.theme-toggle{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid #5EEAD4;background:transparent;color:#5EEAD4;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,border-color .3s}.theme-toggle:hover{background:#5EEAD4;color:#2A0A4A}:root[data-theme="light"]{--bg:#F7F3FF;--burgundy:#2A0A4A;--glacier:#0F766E;--fg:#2A0A4A;--muted:#3B1D63;--line:rgba(42,10,74,.22)}html[data-theme="light"] body{background:radial-gradient(600px 400px at 15% 8%,rgba(107,33,168,.10),transparent 60%),radial-gradient(700px 500px at 85% 92%,rgba(94,234,212,.18),transparent 60%),linear-gradient(180deg,#FFFFFF 0%,#EDE9FE 100%);background-attachment:fixed;color:#2A0A4A}html[data-theme="light"] .name{color:#2A0A4A}html[data-theme="light"] .menu-btn,html[data-theme="light"] .skill-head small{color:#0F766E}html[data-theme="light"] .menu-btn i{border-color:#0F766E}html[data-theme="light"] .theme-toggle{border-color:#0F766E;color:#0F766E}html[data-theme="light"] .theme-toggle:hover{background:#0F766E;color:#FFFFFF}html[data-theme="light"] .about p,html[data-theme="light"] .skill-body p,html[data-theme="light"] .socials{color:#2A0A4A}html[data-theme="light"] .overlay{background:#F7F3FF;color:#2A0A4A}html[data-theme="light"] .close{color:#0F766E}html[data-theme="light"] .links a{border-color:#0F766E;color:#0F766E;background:rgba(255,255,255,.65)}html[data-theme="light"] .links a:hover{background:#0F766E;color:#FFFFFF}html[data-theme="light"] .gallery figure,html[data-theme="light"] .projects figure{background:rgba(255,255,255,.75);border:1px solid rgba(42,10,74,.14);box-shadow:0 10px 28px rgba(42,10,74,.10)}html[data-theme="light"] .dm-media .gallery figure{background:transparent;border-color:rgba(42,10,74,.25);box-shadow:none}html[data-theme="light"] footer{color:rgba(42,10,74,.75)}html[data-theme="light"] .cursor{border-color:#0F766E}html[data-theme="light"] .cursor.big{background:rgba(15,118,110,.15)}html[data-theme="light"] :focus-visible{outline-color:#0F766E}html[data-theme="light"] .photo figure{border-color:#2A0A4A}html[data-theme="light"] .photo .ph{color:#2A0A4A}html[data-theme="light"] .scroll svg{stroke:#0F766E}</style>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 
@@ -166,7 +168,7 @@
       <text class="u" x="27" y="49">U</text>
     </svg>
   </a>
-  <button class="menu-btn" id="open" aria-haspopup="true">Menu <i></i></button>
+  <div style="display:flex;align-items:center;gap:18px"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle dark/light mode">☾</button><button class="menu-btn" id="open" aria-haspopup="true">Menu <i></i></button></div>
 </header>
 
 <nav class="overlay" id="overlay" aria-label="Main menu">
@@ -500,5 +502,5 @@
     requestAnimationFrame(loop);
   })();
 </script>
-</body>
+<script>(function(){var root=document.documentElement,btn=document.getElementById('theme-toggle');if(!btn)return;function apply(t){root.setAttribute('data-theme',t);btn.textContent=t==='light'?'☀':'☾';btn.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode');}var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}apply(saved==='light'?'light':'dark');btn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='light'?'dark':'light';apply(next);try{localStorage.setItem('theme',next)}catch(e){}});})();</script></body>
 </html>
